@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3fbb">
+<meta name="description" content="DELF A1 官方樣題連結、主題單字卡、聽讀模擬題、寫作與口說練習。">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="法文A1">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>法文 A1 備考站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+html{-webkit-text-size-adjust:100%}
+/* VOICE everyday: a study companion, calm but sure of itself
+   IDEA a Paris metro line map: four épreuves are four stations on one line you ride to the diplôme
+   PICTURE the exam line drawn large (station widths = minutes), then a live flashcard to flip
+   COLOUR pure white, French blue #1d3fbb leading, metro yellow #ffcd00 support, red #e1000f for what matters
+   TYPE Archivo wide 800 for display + Noto Sans TC for text
+   LAYOUT laptop: title row, metro line full width, then tabs; phone: title, line turned vertical, tabs scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1022);--ink:light-dark(#0d1430,#eef1ff);--mute:light-dark(#4a5375,#a9b2d6);--blue:light-dark(#1d3fbb,#7b96ff);--blueBg:light-dark(#eef2ff,#141c3d);--yel:#ffcd00;--red:light-dark(#e1000f,#ff5a63);--line:light-dark(#d6dbef,#28305a);--card:light-dark(#ffffff,#121a38);--ok:light-dark(#0b7a3e,#4ad688)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,5vw,50px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
+h3{font-size:19px;margin-bottom:6px}
+.hero{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px)}
+.hero p{max-width:62ch;margin:10px 0 0;color:#dfe6ff}
+.hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.score{display:flex;gap:10px;flex-wrap:wrap}
+.score div{background:#ffffff1f;border-radius:10px;padding:8px 14px;white-space:nowrap}
+.score b{font-size:24px;font-family:Archivo;display:block;line-height:1.1}
+.metro{display:flex;margin-top:28px;position:relative;gap:0}
+.stop{position:relative;padding-top:38px;text-align:left}
+.stop::before{content:"";position:absolute;top:12px;left:0;right:0;height:10px;background:var(--yel)}
+.stop::after{content:"";position:absolute;top:4px;left:0;width:26px;height:26px;border-radius:50%;background:#fff;border:6px solid var(--yel)}
+.stop.last::before{display:none}
+.stop strong{display:block;font-size:16px}
+.stop span{font-size:13px;color:#dfe6ff;display:block;padding-right:10px}
+.stop em{font-style:normal;font-family:Archivo;font-size:20px;color:#fff}
+@media(max-width:640px){.metro{flex-direction:column}.stop{flex:none!important;padding:0 0 18px 40px}.stop::before{top:0;bottom:0;left:9px;width:8px;height:auto;right:auto}.stop::after{top:2px}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
+nav button{flex:none;font:500 15px "Noto Sans TC",sans-serif;border:0;background:none;color:var(--mute);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
+nav button[aria-selected=true]{background:var(--blue);color:#fff}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.lead{color:var(--mute);max-width:68ch;margin:0 0 20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.tint{background:var(--blueBg);border-color:transparent}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--blueBg);color:var(--blue);font-weight:700}
+.ai{background:color-mix(in srgb,var(--yel) 30%,var(--bg));color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
+.btn{font:700 15px "Noto Sans TC",sans-serif;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--blue)}
+.btn:focus-visible,nav button:focus-visible,.opt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+/* flashcards */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 12px;font:14px "Noto Sans TC";cursor:pointer;min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.flash{perspective:1200px;height:260px;cursor:pointer}
+.flash .in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+.front{background:var(--blue);color:#fff;border-bottom:10px solid var(--yel)}
+.back{background:var(--card);border:2px solid var(--blue);transform:rotateY(180deg)}
+.front .w{font-family:Archivo;font-size:clamp(30px,6vw,46px);line-height:1.1}
+.front small{opacity:.8;margin-top:10px}
+.back .zh{font-size:28px;font-weight:700}
+.back .ex{color:var(--mute);margin-top:8px;font-style:italic}
+.meter{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:12px}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.vlist{columns:2 220px;column-gap:24px;font-size:15px;margin:0;padding:0;list-style:none}
+.vlist li{break-inside:avoid;padding:5px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px}
+.vlist li.known{color:var(--ok)}
+/* quiz */
+.q{margin-top:18px}
+.q p{margin:0 0 8px;font-weight:500}
+.opt{display:block;width:100%;text-align:left;font:15px "Noto Sans TC";background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:6px 0;cursor:pointer;min-height:44px}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,var(--card))}
+.doc{background:var(--blueBg);border-left:6px solid var(--blue);border-radius:8px;padding:14px 16px;font-size:15px;white-space:pre-line}
+.why{font-size:14px;color:var(--mute);margin:4px 0 0}
+textarea,input[type=text]{width:100%;font:16px "Noto Sans TC";border:1px solid var(--mute);border-radius:10px;padding:10px;background:var(--card);color:var(--ink)}
+textarea{min-height:160px}
+.count{font-family:Archivo;font-size:28px}
+.count.ok{color:var(--ok)}
+.check li{margin:4px 0}
+.timer{font-family:Archivo;font-size:56px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.res a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;height:100%}
+.res a:hover{border-color:var(--blue)}
+.res a b{color:var(--blue);display:block;font-size:17px}
+.res a small{color:var(--mute);display:block;margin-top:6px;overflow-wrap:anywhere}
+.skill{font-size:13px;font-weight:700;color:var(--red)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.n{white-space:nowrap}
+footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.flash .in{transition:none}}
+</style>
+
+</head>
+<body>
+<header class="band hero"><div class="wrap">
+  <div class="row">
+    <div><h1>法文 A1 備考站</h1>
+    <p>DELF A1 的官方樣題、必背單字、聽說讀寫練習，放在同一條路線上。從左到右，就是考試當天你會經過的四站。</p></div>
+    <div class="score"><div><b>100</b>滿分</div><div><b>50</b>及格線</div><div><b>5 / 25</b>每科最低</div></div>
+  </div>
+  <div class="metro" id="metro"></div>
+  <p style="font-size:13px;margin-top:6px">資料來源：France Éducation international（FEI）DELF A1 官方說明。站點寬度依各科時間比例繪製。</p>
+</div></header>
+
+<nav><div class="wrap" role="tablist" id="tabs"></div></nav>
+
+<main class="band"><div class="wrap">
+
+<section id="p-vocab" class="tabp">
+  <h2>必背單字卡</h2>
+  <p class="lead">依 A1 常考主題分組，共 <b id="vTotal"></b> 個。點卡片翻面，按「🔊」聽發音（使用瀏覽器內建語音，部分裝置可能沒有法語聲音）。名詞前的 le / la / un / une 要跟著一起背，陰陽性是 A1 寫作最常被扣分的地方。</p>
+  <div class="chips" id="cats"></div>
+  <div class="grid2">
+    <div>
+      <div class="flash" id="flash" tabindex="0" role="button" aria-label="翻面"><div class="in">
+        <div class="face front"><div class="w" id="fW"></div><small id="fC"></small></div>
+        <div class="face back"><div class="zh" id="fZ"></div><div class="ex" id="fE"></div></div>
+      </div></div>
+      <div class="btns">
+        <button class="btn ghost" id="prev">上一張</button>
+        <button class="btn ghost" id="say">🔊 發音</button>
+        <button class="btn" id="know">我會了</button>
+        <button class="btn ghost" id="next">下一張</button>
+        <button class="btn ghost" id="shuf">洗牌</button>
+      </div>
+      <div class="meter"><i id="bar"></i></div>
+      <p class="why" id="prog"></p>
+    </div>
+    <div class="panel"><h3 id="listT">本組清單</h3><ul class="vlist" id="vlist"></ul></div>
+  </div>
+</section>
+
+<section id="p-past" class="tabp" hidden>
+  <h2>考古題與官方樣題</h2>
+  <p class="lead">DELF 正式考卷不公開，最接近「考古題」的是官方發布的 exemples de sujets（樣題），附完整音檔與評分表。先做官方樣題，再用下面的模擬題練手感。</p>
+  <div class="res" id="official"></div>
+  <h3 style="margin-top:28px">官方題型一覽</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>科目</th><th>內容</th><th>時間</th><th>配分</th></tr></thead>
+    <tbody>
+      <tr><td>聽力 Compréhension de l'oral</td><td>4 個練習，聽日常生活短錄音（留言、廣播、對話）回答問題</td><td class="n">約 20 分</td><td class="n">25</td></tr>
+      <tr><td>閱讀 Compréhension des écrits</td><td>4 個練習，讀簡短文件（訊息、公告、廣告）回答問題</td><td class="n">30 分</td><td class="n">25</td></tr>
+      <tr><td>寫作 Production écrite</td><td>2 個練習：填寫表格，寫一則至少 40 字的簡單訊息</td><td class="n">30 分</td><td class="n">25</td></tr>
+      <tr><td>口說 Production orale</td><td>3 部分：引導式問答、交換資訊、模擬對話；個別面對 2 位考官</td><td class="n">5–7 分＋準備 10 分</td><td class="n">25</td></tr>
+    </tbody></table></div>
+  <p class="why">FEI 說明：目前正式考試中流通兩種聽力與閱讀題型格式，練習數、題數、文本長度與題目形式不同，官方表示兩種格式對通過與否沒有影響。兩種格式的樣題都要做過一次。（來源：France Éducation international，DELF A1 樣題頁）</p>
+</section>
+
+<section id="p-mock" class="tabp" hidden>
+  <h2>模擬題：聽力＋閱讀</h2>
+  <div class="ai">⚠️ 本頁模擬題由 AI 依 DELF A1 官方題型編寫，非官方考古題，也不代表實際出題。正式備考請以官方樣題為準。</div>
+  <div class="grid2">
+    <div class="panel">
+      <span class="skill">聽力 Écouter</span>
+      <h3>練習一：電話留言</h3>
+      <p class="why">按播放，最多聽兩次（正式考試每段錄音播放兩次）。先讀題目再聽。</p>
+      <div class="btns"><button class="btn" id="playL">▶ 播放錄音</button><button class="btn ghost" id="showT">顯示文字稿</button></div>
+      <p class="why" id="plays">已播放 0 次</p>
+      <div class="doc" id="lt" hidden></div>
+      <div id="qL"></div>
+    </div>
+    <div class="panel">
+      <span class="skill">閱讀 Lire</span>
+      <h3>練習二：朋友的電子郵件</h3>
+      <div class="doc" id="rt"></div>
+      <div id="qR"></div>
+    </div>
+  </div>
+  <div class="panel tint" style="margin-top:20px"><b id="tally">作答後這裡會顯示分數。</b> <button class="btn ghost" id="resetQ" style="margin-left:8px">重新作答</button></div>
+</section>
+
+<section id="p-write" class="tabp" hidden>
+  <h2>寫作練習</h2>
+  <div class="ai">⚠️ 題目由 AI 依官方題型編寫，非官方考題。</div>
+  <div class="grid2">
+    <div class="panel">
+      <span class="skill">練習二 Message</span>
+      <h3>題目</h3>
+      <div class="doc">Vous êtes en vacances à Nice. Vous écrivez un message à votre ami(e) français(e), Léa. Vous parlez du temps, de votre hôtel et de vos activités. (40 mots minimum)
+你在尼斯度假，寫訊息給法國朋友 Léa，說說天氣、旅館和你在做什麼。至少 40 字。</div>
+      <p style="margin:16px 0 6px"><label for="essay">你的訊息</label></p>
+      <textarea id="essay">Salut Léa,
+Je suis à Nice avec ma famille. Il fait beau et chaud. Notre hôtel est petit mais très joli, près de la mer. Le matin, je nage. L'après-midi, je visite la vieille ville et je mange une glace. À bientôt !
+Bises,
+Mei</textarea>
+    </div>
+    <div class="panel">
+      <div class="count" id="wc">0</div><p class="why" style="margin-top:0">字數（至少 40）</p>
+      <h3 style="margin-top:16px">自我檢查表</h3>
+      <p class="why">對照 FEI 評分表的重點，逐條勾選：</p>
+      <ul class="check" id="checks"></ul>
+      <p class="why">上面的範文是 AI 寫的示範（約 50 字），可以清掉自己寫。</p>
+    </div>
+  </div>
+</section>
+
+<section id="p-speak" class="tabp" hidden>
+  <h2>口說練習</h2>
+  <div class="ai">⚠️ 題目由 AI 依官方三部分題型編寫，非官方考題。可兩人一組，一人當考官。</div>
+  <div class="grid2">
+    <div class="panel">
+      <div class="chips" id="sParts"></div>
+      <div id="sBody"></div>
+      <div class="btns"><button class="btn ghost" id="sNew">換一題</button><button class="btn ghost" id="sSay">🔊 聽題目</button></div>
+    </div>
+    <div class="panel tint" style="text-align:center">
+      <p class="why" id="tLabel">準備時間</p>
+      <div class="timer" id="clock">10:00</div>
+      <div class="btns" style="justify-content:center">
+        <button class="btn" id="tPrep">準備 10 分</button>
+        <button class="btn ghost" id="tTalk">應答 7 分</button>
+        <button class="btn ghost" id="tStop">停止</button>
+      </div>
+      <p class="why">正式考試：準備 10 分鐘（第一部分不用準備），應答共 5–7 分鐘。</p>
+    </div>
+  </div>
+</section>
+
+<section id="p-res" class="tabp" hidden>
+  <h2>聽說讀寫資源</h2>
+  <p class="lead">都是免費、可長期用的來源。每天 20 分鐘：聽一段、讀一段、說一段、寫三句。</p>
+  <div class="res" id="resList"></div>
+  <h3 style="margin-top:28px">在台灣報考</h3>
+  <p>台灣的 DELF 考試由台灣法國文化協會（Alliance Française de Taïwan）辦理，考期、費用與報名請以官網公告為準。證書永久有效。（來源：教育部駐法國代表處教育組、Campus France 台灣）</p>
+</section>
+
+</div></main>
+
+<footer class="band"><div class="wrap">考試規則與官方樣題整理自 France Éducation international；模擬題、範文與口說題目為 AI 生成，已於各頁標示。學習進度只存在你這台裝置的瀏覽器。</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+// metro
+const stops=[["聽力","Compréhension de l'oral · 4 練習",20],["閱讀","Compréhension des écrits · 4 練習",30],["寫作","Production écrite · 2 練習",30],["口說","Production orale · 3 部分",17]];
+$('#metro').innerHTML=stops.map((s,i)=>`<div class="stop${i==3?' last':''}" style="flex:${s[2]}"><strong>${s[0]} <em>25</em></strong><span>${s[1]}</span><span>${i==3?'準備 10 分＋5–7 分':'約 '+s[2]+' 分鐘'}</span></div>`).join('');
+
+// tabs
+const tabs=[["vocab","單字卡"],["past","考古題・樣題"],["mock","模擬：聽讀"],["write","寫作"],["speak","口說"],["res","學習資源"]];
+$('#tabs').innerHTML=tabs.map(t=>`<button role="tab" data-t="${t[0]}">${t[1]}</button>`).join('');
+function show(id){if(!tabs.some(t=>t[0]==id))id='vocab';document.querySelectorAll('.tabp').forEach(p=>p.hidden=p.id!='p-'+id);document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t==id))}
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){location.hash=b.dataset.t;show(b.dataset.t)}};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+// speech
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('fr'));if(v)u.voice=v;speechSynthesis.cancel();speechSynthesis.speak(u);return u}catch(e){return null}}
+
+// vocab: [fr, zh, example]
+const V={
+"打招呼":[["bonjour","你好（白天）","Bonjour, madame !"],["bonsoir","晚安（晚上見面）","Bonsoir, Paul."],["salut","嗨／再見（熟人）","Salut, ça va ?"],["au revoir","再見","Au revoir et merci."],["merci","謝謝","Merci beaucoup !"],["s'il vous plaît","請（禮貌）","Un café, s'il vous plaît."],["excusez-moi","不好意思","Excusez-moi, où est la gare ?"],["je m'appelle","我叫…","Je m'appelle Mei."],["enchanté(e)","幸會","Enchanté, je suis Marc."],["à bientôt","待會見／回頭見","À bientôt, Léa !"]],
+"數字時間":[["un, deux, trois","一、二、三","J'ai trois livres."],["dix","十","Il est dix heures."],["vingt","二十","J'ai vingt ans."],["cinquante","五十","Ça coûte cinquante euros."],["cent","一百","Cent mètres à droite."],["une heure","一小時／一點","Le film dure une heure."],["le matin","早上","Je travaille le matin."],["le soir","晚上","On dîne le soir."],["aujourd'hui","今天","Aujourd'hui, il pleut."],["demain","明天","À demain !"]],
+"星期月份":[["lundi","星期一","Le cours est lundi."],["mardi","星期二","Mardi, je vais au sport."],["mercredi","星期三","Mercredi après-midi."],["jeudi","星期四","Jeudi soir, je suis libre."],["vendredi","星期五","Vendredi, c'est la fête !"],["samedi","星期六","Samedi matin, marché."],["dimanche","星期日","Le dimanche, je dors."],["janvier","一月","Mon anniversaire est en janvier."],["juillet","七月","En juillet, il fait chaud."],["la semaine","週","La semaine prochaine."]],
+"家人朋友":[["la famille","家庭","Ma famille est grande."],["le père","父親","Mon père est médecin."],["la mère","母親","Ma mère aime lire."],["le frère","兄弟","J'ai un frère."],["la sœur","姊妹","Ma sœur a dix ans."],["les enfants","孩子們","Les enfants jouent."],["le mari","丈夫","Son mari est français."],["la femme","女人／妻子","Sa femme travaille ici."],["l'ami(e)","朋友","C'est mon amie Léa."],["habiter","住","J'habite à Taipei."]],
+"吃喝購物":[["le pain","麵包","Je mange du pain."],["le fromage","起司","J'aime le fromage."],["la pomme","蘋果","Une pomme, s'il vous plaît."],["l'eau","水","De l'eau, s'il vous plaît."],["le café","咖啡／咖啡館","Un café noir."],["le petit-déjeuner","早餐","Le petit-déjeuner est à 8 h."],["le déjeuner","午餐","On déjeune à midi."],["le dîner","晚餐","Le dîner est prêt."],["combien ?","多少錢？","C'est combien ?"],["le magasin","商店","Le magasin ferme à 19 h."]],
+"城市交通":[["la gare","火車站","La gare est loin."],["le métro","地鐵","Je prends le métro."],["le bus","公車","Le bus numéro 5."],["le train","火車","Le train part à 9 h."],["la rue","街道","Dans la rue Victor Hugo."],["à droite","向右","Tournez à droite."],["à gauche","向左","La banque est à gauche."],["tout droit","直走","Allez tout droit."],["la pharmacie","藥局","Où est la pharmacie ?"],["le musée","博物館","Le musée est fermé lundi."]],
+"住家生活":[["la maison","房子","Une petite maison."],["l'appartement","公寓","Un appartement de 3 pièces."],["la chambre","臥室","Ma chambre est bleue."],["la cuisine","廚房","Il est dans la cuisine."],["la salle de bains","浴室","La salle de bains est à côté."],["le lit","床","Le lit est grand."],["la table","桌子","Sur la table."],["se lever","起床","Je me lève à 7 h."],["travailler","工作","Je travaille à la poste."],["dormir","睡覺","Le bébé dort."]],
+"興趣天氣":[["le sport","運動","Je fais du sport."],["la musique","音樂","J'écoute de la musique."],["lire","閱讀","J'aime lire."],["le cinéma","電影院","On va au cinéma ?"],["nager","游泳","Je nage le samedi."],["voyager","旅行","J'adore voyager."],["il fait beau","天氣好","Il fait beau aujourd'hui."],["il pleut","下雨","Il pleut à Paris."],["il fait froid","天冷","En hiver, il fait froid."],["les vacances","假期","Bonnes vacances !"]]
+};
+const all=Object.entries(V).flatMap(([c,l])=>l.map(w=>({c,fr:w[0],zh:w[1],ex:w[2]})));
+$('#vTotal').textContent=all.length;
+let known=new Set(store.get('a1known',[])),cat='全部',deck=all,idx=0;
+const cats=['全部',...Object.keys(V)];
+function drawCats(){$('#cats').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+$('#cats').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;deck=cat=='全部'?all:all.filter(w=>w.c==cat);idx=0;drawCats();card()};
+function card(){const w=deck[idx];$('#flash').classList.remove('flip');$('#fW').textContent=w.fr;$('#fC').textContent=`${w.c} · ${idx+1}/${deck.length}${known.has(w.fr)?' · 已會':''}`;$('#fZ').textContent=w.zh;$('#fE').textContent=w.ex;
+ const k=deck.filter(x=>known.has(x.fr)).length;$('#bar').style.width=(k/deck.length*100)+'%';$('#prog').textContent=`本組已會 ${k} / ${deck.length}，全部已會 ${known.size} / ${all.length}`;
+ $('#listT').textContent=cat=='全部'?'全部單字':cat+' 清單';
+ $('#vlist').innerHTML=deck.map(x=>`<li class="${known.has(x.fr)?'known':''}"><span>${esc(x.fr)}</span><span>${esc(x.zh)}</span></li>`).join('')}
+const flip=()=>$('#flash').classList.toggle('flip');
+$('#flash').onclick=flip;$('#flash').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();flip()}};
+$('#next').onclick=()=>{idx=(idx+1)%deck.length;card()};
+$('#prev').onclick=()=>{idx=(idx-1+deck.length)%deck.length;card()};
+$('#say').onclick=()=>speak(deck[idx].fr+'. '+deck[idx].ex);
+$('#know').onclick=()=>{const f=deck[idx].fr;known.has(f)?known.delete(f):known.add(f);store.set('a1known',[...known]);idx=(idx+1)%deck.length;card()};
+$('#shuf').onclick=()=>{deck=[...deck].sort(()=>Math.random()-.5);idx=0;card()};
+drawCats();card();
+
+// official
+const off=[
+["官方樣題（一般成人版）","DELF tout public A1 exemples de sujets：兩份筆試樣題、一份口試樣題，含音檔與評分表","https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a1/exemples-sujets"],
+["官方樣題（青少年版）","DELF junior / scolaire A1，題材貼近中學生生活","https://www.france-education-international.fr/diplome/delf-junior-scolaire/exemples-sujets-a1"],
+["官方樣題（兒童版）","DELF Prim A1，給小學生","https://www.france-education-international.fr/diplome/delf-prim/exemples-sujets-a1"],
+["考生手冊 Manuel du candidat","官方說明考試流程、每科要做什麼","https://france-education-international.fr/document/manuel-candidat-delf-a1"]];
+$('#official').innerHTML=off.map(o=>`<a href="${o[2]}" target="_blank" rel="noopener"><span class="tag">官方</span><b style="margin-top:8px">${o[0]}</b>${o[1]}<small>${o[2].replace('https://','')}</small></a>`).join('');
+
+// mock quiz
+const lText="Allô Sophie, c'est Thomas. Ce soir, on va au cinéma avec Julie. Le film commence à vingt heures trente. Rendez-vous devant le cinéma Rex, à vingt heures quinze. N'oublie pas : les billets coûtent huit euros. À ce soir !";
+$('#lt').textContent=lText;
+const rText="De : Camille\nÀ : Mei\nObjet : Samedi\n\nBonjour Mei,\nSamedi, c'est l'anniversaire de ma fille Lou. Elle a sept ans ! On fait une fête à la maison, 12 rue des Lilas, à quinze heures. Tu peux venir avec ton fils ? Apporte des jeux, s'il te plaît, mais pas de cadeau. On mange un gâteau au chocolat.\nRéponds-moi avant jeudi.\nCamille";
+$('#rt').textContent=rText;
+const QL=[["Thomas propose d'aller où ?",["Au restaurant","Au cinéma","Au musée"],1,"« on va au cinéma »"],["Le film commence à quelle heure ?",["20 h 15","20 h 30","21 h"],1,"20 h 15 是見面時間，電影 20 h 30 開始。這是典型的數字陷阱。"],["Le rendez-vous est où ?",["Devant le cinéma","À la gare","Chez Julie"],0,"« devant le cinéma Rex »"],["Un billet coûte combien ?",["6 €","8 €","18 €"],1,"« huit euros »"]];
+const QR=[["Pourquoi Camille écrit à Mei ?",["Pour une invitation","Pour un travail","Pour un voyage"],0,"邀請參加生日派對"],["Lou a quel âge ?",["5 ans","7 ans","17 ans"],1,"« Elle a sept ans »"],["Qu'est-ce que Mei doit apporter ?",["Un cadeau","Un gâteau","Des jeux"],2,"« Apporte des jeux… mais pas de cadeau »"],["Mei doit répondre quand ?",["Avant jeudi","Samedi","Ce soir"],0,"« Réponds-moi avant jeudi »"]];
+let score={};
+function quiz(el,Q,k){$(el).innerHTML=Q.map((q,i)=>`<div class="q" data-k="${k}${i}"><p>${i+1}. ${esc(q[0])}</p>${q[1].map((o,j)=>`<button class="opt" data-i="${i}" data-j="${j}">${'ABC'[j]}　${esc(o)}</button>`).join('')}<p class="why" hidden></p></div>`).join('');
+ $(el).onclick=e=>{const b=e.target.closest('.opt');if(!b)return;const box=b.parentNode,key=box.dataset.k;if(key in score)return;const q=Q[b.dataset.i],ok=+b.dataset.j==q[2];score[key]=ok;
+  box.querySelectorAll('.opt').forEach((o,j)=>{if(j==q[2])o.classList.add('right');else if(o==b)o.classList.add('wrong')});const w=box.querySelector('.why');w.hidden=false;w.textContent=(ok?'答對。':'答錯。')+'依據：'+q[3];tally()}}
+function tally(){const n=Object.keys(score).length,r=Object.values(score).filter(Boolean).length;$('#tally').textContent=`已作答 ${n} / 8 題，答對 ${r} 題${n==8?(r>=6?'，掌握得不錯。':'，把答錯的依據句再聽或讀一次。'):''}`}
+function resetQ(){score={};quiz('#qL',QL,'L');quiz('#qR',QR,'R');$('#tally').textContent='作答後這裡會顯示分數。'}
+resetQ();$('#resetQ').onclick=resetQ;
+let plays=0;$('#playL').onclick=()=>{plays++;$('#plays').textContent=`已播放 ${plays} 次${plays>2?'（正式考試只會播兩次）':''}`;if(!speak(lText))$('#plays').textContent+='，此裝置不支援語音，請改看文字稿。'};
+$('#showT').onclick=()=>{$('#lt').hidden=!$('#lt').hidden};
+
+// writing
+const checks=["開頭有稱呼（Salut / Bonjour + 名字）","有回應題目要求的三件事（天氣、旅館、活動）","用現在式動詞，主詞與動詞變化一致（je suis, il fait）","名詞陰陽性與形容詞配合（une petite maison）","有結尾語與署名（À bientôt, Bises）","至少 40 字"];
+$('#checks').innerHTML=checks.map((c,i)=>`<li><label><input type="checkbox" id="ck${i}"> ${c}</label></li>`).join('');
+function wc(){const n=($('#essay').value.match(/[A-Za-zÀ-ÿœŒ0-9]+(?:['’-][A-Za-zÀ-ÿœŒ]+)*/g)||[]).length;$('#wc').textContent=n;$('#wc').classList.toggle('ok',n>=40);$('#ck5').checked=n>=40}
+$('#essay').addEventListener('input',()=>{wc();store.set('a1essay',$('#essay').value)});
+const saved=store.get('a1essay',null);if(saved)$('#essay').value=saved;wc();
+
+// speaking
+const S={
+"1 引導式問答":{note:"考官問你基本個人問題，不需準備。用完整句子回答。",items:["Comment vous vous appelez ?","Vous habitez où ?","Quelle est votre profession ?","Vous avez des frères et sœurs ?","Qu'est-ce que vous aimez faire le week-end ?","Quel âge avez-vous ?"]},
+"2 交換資訊":{note:"拿到幾張單字卡，用每個字向考官提一個問題。例：« sport » → Vous faites du sport ?",items:["sport","famille","cinéma","petit-déjeuner","vacances","animal","ville","musique"]},
+"3 模擬對話":{note:"情境角色扮演，考官扮演店員等角色。要能問價錢、買東西、結帳。",items:["Vous êtes dans une boulangerie à Paris. Vous achetez du pain et des gâteaux pour 4 personnes. Vous demandez les prix et vous payez.","Vous êtes à l'office de tourisme. Vous voulez visiter un musée. Vous demandez les horaires et le prix des billets.","Vous achetez un billet de train pour Lyon à la gare. Vous choisissez l'heure et vous payez."]}};
+let part=Object.keys(S)[0],sItem='';
+function sDraw(){$('#sParts').innerHTML=Object.keys(S).map(p=>`<button class="chip" aria-pressed="${p==part}" data-p="${esc(p)}">${esc(p)}</button>`).join('');
+ const P=S[part];if(!sItem||!P.items.includes(sItem))sItem=P.items[0];
+ $('#sBody').innerHTML=`<p class="why">${esc(P.note)}</p><div class="doc" style="font-size:20px">${esc(sItem)}</div>`}
+$('#sParts').onclick=e=>{const b=e.target.closest('.chip');if(b){part=b.dataset.p;sItem='';sDraw()}};
+$('#sNew').onclick=()=>{const l=S[part].items;sItem=l[(l.indexOf(sItem)+1)%l.length];sDraw()};
+$('#sSay').onclick=()=>speak(sItem);sDraw();
+let tid=null;
+function run(sec,label){clearInterval(tid);$('#tLabel').textContent=label;const end=Date.now()+sec*1000;const tick=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));$('#clock').textContent=`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(tid);$('#tLabel').textContent=label+'：時間到'}};tick();tid=setInterval(tick,500)}
+$('#tPrep').onclick=()=>run(600,'準備時間');$('#tTalk').onclick=()=>run(420,'應答時間');$('#tStop').onclick=()=>{clearInterval(tid);$('#tLabel').textContent='已停止'};
+
+// resources
+const R=[
+["全部","TV5MONDE Apprendre le français","依 A1–B2 分級的影片練習，聽力與閱讀都有，有 App","https://apprendre.tv5monde.com/"],
+["聽力","RFI 法語輕鬆學 Français facile","慢速新聞、分級練習與程度測驗","https://francaisfacile.rfi.fr/"],
+["考試","FEI 官方樣題","最接近考古題，含音檔與評分表","https://www.france-education-international.fr/diplome/delf-tout-public/niveau-a1/exemples-sujets"],
+["報名","台灣法國文化協會","台灣 DELF 考期、費用、報名","https://www.alliancefrancaise.org.tw/"],
+["說","兩人輪流當考官","用「口說」分頁的題目和計時器，錄音後重聽自己的動詞變化","#speak"],
+["寫","每天寫三句日記","用今天背的單字寫：Aujourd'hui, je… / Il fait… / J'aime…；貼到「寫作」分頁數字數","#write"]];
+$('#resList').innerHTML=R.map(r=>`<a href="${r[3]}"${r[3].startsWith('http')?' target="_blank" rel="noopener"':''}><span class="skill">${r[0]}</span><b>${r[1]}</b>${r[2]}<small>${r[3].startsWith('http')?r[3].replace('https://',''):'站內練習'}</small></a>`).join('');
+}
+</script>
+<script>
+if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body>
+</html>

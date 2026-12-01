@@ -1,0 +1,16 @@
+{
+  "name": "法文 A1 備考站",
+  "short_name": "法文A1",
+  "description": "DELF A1 單字卡、模擬題、寫作與口說練習",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1d3fbb",
+  "theme_color": "#1d3fbb",
+  "lang": "zh-Hant",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
