@@ -23,7 +23,7 @@ html{-webkit-text-size-adjust:100%}
    COLOUR pure white, French blue #1d3fbb leading, metro yellow #ffcd00 support, red #e1000f for what matters
    TYPE Archivo wide 800 for display + Noto Sans TC for text
    LAYOUT laptop: title row, metro line full width, then tabs; phone: title, line turned vertical, tabs scroll */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1022);--ink:light-dark(#0d1430,#eef1ff);--mute:light-dark(#4a5375,#a9b2d6);--blue:light-dark(#1d3fbb,#7b96ff);--blueBg:light-dark(#eef2ff,#141c3d);--yel:#ffcd00;--red:light-dark(#e1000f,#ff5a63);--line:light-dark(#d6dbef,#28305a);--card:light-dark(#ffffff,#121a38);--ok:light-dark(#0b7a3e,#4ad688)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1022);--ink:light-dark(#0d1430,#eef1ff);--mute:light-dark(#4a5375,#a9b2d6);--blue:light-dark(#1d3fbb,#7b96ff);--brand:light-dark(#1d3fbb,#2a4fd6);--blueBg:light-dark(#eef2ff,#141c3d);--yel:#ffcd00;--red:light-dark(#e1000f,#ff5a63);--line:light-dark(#d6dbef,#28305a);--card:light-dark(#ffffff,#121a38);--ok:light-dark(#0b7a3e,#4ad688)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -33,7 +33,7 @@ h1,h2,h3{font-family:Archivo,"Noto Sans TC",sans-serif;font-stretch:112%;letter-
 h1{font-size:clamp(32px,5vw,50px)}
 h2{font-size:clamp(24px,3vw,32px);margin-bottom:8px}
 h3{font-size:19px;margin-bottom:6px}
-.hero{background:var(--blue);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px)}
+.hero{background:var(--brand);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 36px)}
 .hero p{max-width:62ch;margin:10px 0 0;color:#dfe6ff}
 .hero .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .score{display:flex;gap:10px;flex-wrap:wrap}
@@ -51,7 +51,7 @@ h3{font-size:19px;margin-bottom:6px}
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:8px}
 nav button{flex:none;font:500 15px "Noto Sans TC",sans-serif;border:0;background:none;color:var(--mute);padding:10px 14px;border-radius:999px;cursor:pointer;min-height:44px}
-nav button[aria-selected=true]{background:var(--blue);color:#fff}
+nav button[aria-selected=true]{background:var(--brand);color:#fff}
 body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
 .lead{color:var(--mute);max-width:68ch;margin:0 0 20px}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
@@ -59,7 +59,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .tint{background:var(--blueBg);border-color:transparent}
 .tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:999px;background:var(--blueBg);color:var(--blue);font-weight:700}
 .ai{background:color-mix(in srgb,var(--yel) 30%,var(--bg));color:var(--ink);border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:18px}
-.btn{font:700 15px "Noto Sans TC",sans-serif;border:2px solid var(--blue);background:var(--blue);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.btn{font:700 15px "Noto Sans TC",sans-serif;border:2px solid var(--brand);background:var(--brand);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--blue)}
 .btn:focus-visible,nav button:focus-visible,.opt:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
@@ -71,7 +71,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .flash .in{position:relative;height:100%;transition:transform .5s;transform-style:preserve-3d}
 .flash.flip .in{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-.front{background:var(--blue);color:#fff;border-bottom:10px solid var(--yel)}
+.front{background:var(--brand);color:#fff;border-bottom:10px solid var(--yel)}
 .back{background:var(--card);border:2px solid var(--blue);transform:rotateY(180deg)}
 .front .w{font-family:Archivo;font-size:clamp(30px,6vw,46px);line-height:1.1}
 .front small{opacity:.8;margin-top:10px}
